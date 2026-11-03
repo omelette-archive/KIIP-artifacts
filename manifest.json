@@ -1,10 +1,10 @@
 {
   "artifact": "07-dashboard/dashboard.html",
-  "headSha": "b0f0bfb934690d639010e8e7d7b59c3d43198ad3",
+  "headSha": "fdc3fb72b8d98158d49625fe0ca4b9197189dfce",
   "metadata": {
-    "snapshotId": "dashboard-2ed6818ab9b4eefa4614",
+    "snapshotId": "dashboard-b9bb97e54e68bf2ede64",
     "schemaVersion": "dashboard-snapshot-v1",
-    "generatedAt": "2026-10-22T04:16:14.504Z",
+    "generatedAt": "2026-11-03T00:19:21.251Z",
     "sourceMaxFetchedAt": "2026-10-22T02:16:51.193Z",
     "stage": "production",
     "inputScope": "full",
@@ -15,6 +15,12 @@
     "addressVerificationRate": 0.7423
   },
   "versions": [
+    {
+      "sha": "fdc3fb72b8d98158d49625fe0ca4b9197189dfce",
+      "shortSha": "fdc3fb72b8d9",
+      "committedAt": "2026-11-03T09:24:47+09:00",
+      "subject": "promote: 전국 흐름 1일차 재수집(9품목) 반영 + 분모 하한 1725로 보정"
+    },
     {
       "sha": "80de5ebf7d14be984104fe376880c212bf76ae7f",
       "shortSha": "80de5ebf7d14",
@@ -308,12 +314,6 @@
       "shortSha": "15cfc7f0199a",
       "committedAt": "2026-09-08T16:24:07+09:00",
       "subject": "feat: ⑦ 요약 첫 지표를 권리 상태 네 칸으로 (#136)"
-    },
-    {
-      "sha": "8a8367bb00e9fdfce133694d659174839b1bdf82",
-      "shortSha": "8a8367bb00e9",
-      "committedAt": "2026-09-08T16:04:34+09:00",
-      "subject": "feat: #119 비즈니스 전략 탭을 품목 중심 확장 경로 화면으로"
     }
   ]
 }
