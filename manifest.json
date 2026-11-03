@@ -1,10 +1,10 @@
 {
   "artifact": "07-dashboard/dashboard.html",
-  "headSha": "fdc3fb72b8d98158d49625fe0ca4b9197189dfce",
+  "headSha": "6c8f9dad4cc3c7419da06c1656b49ab044a3a738",
   "metadata": {
-    "snapshotId": "dashboard-b9bb97e54e68bf2ede64",
+    "snapshotId": "dashboard-5af196ccd21e9414b829",
     "schemaVersion": "dashboard-snapshot-v1",
-    "generatedAt": "2026-11-03T00:19:21.251Z",
+    "generatedAt": "2026-11-03T06:16:09.545Z",
     "sourceMaxFetchedAt": "2026-10-22T02:16:51.193Z",
     "stage": "production",
     "inputScope": "full",
@@ -15,6 +15,12 @@
     "addressVerificationRate": 0.7423
   },
   "versions": [
+    {
+      "sha": "6c8f9dad4cc3c7419da06c1656b49ab044a3a738",
+      "shortSha": "6c8f9dad4cc3",
+      "committedAt": "2026-11-03T15:18:50+09:00",
+      "subject": "promote: 전국 흐름 2일차(9품목) + 예시풀 오염 수정 반영"
+    },
     {
       "sha": "fdc3fb72b8d98158d49625fe0ca4b9197189dfce",
       "shortSha": "fdc3fb72b8d9",
@@ -308,12 +314,6 @@
       "shortSha": "8683edd89512",
       "committedAt": "2026-09-08T16:32:36+09:00",
       "subject": "feat: #119 특화작목 비교에 \"육성 작목 vs 출원 활발 품목\" 3갈래 대조 추가"
-    },
-    {
-      "sha": "15cfc7f0199a6e81e1445f6e39fd9bd46758558b",
-      "shortSha": "15cfc7f0199a",
-      "committedAt": "2026-09-08T16:24:07+09:00",
-      "subject": "feat: ⑦ 요약 첫 지표를 권리 상태 네 칸으로 (#136)"
     }
   ]
 }
