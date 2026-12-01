@@ -699,6 +699,11 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 .roadmap-track li.current { background: var(--green); color: #fff; font-weight: 700; }
 .expansion-list li.deferred { color: var(--muted); }
 .deferred-tag { margin-right: 6px; padding: 1px 6px; border-radius: 4px; background: var(--line); color: var(--muted); font-size: 10.5px; font-weight: 600; }
+.value-chain-caption { margin: 12px 0 0; color: var(--muted); font-size: 10.5px; font-weight: 600; }
+.value-chain-checklist { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; list-style: none; margin: 4px 0 0; padding: 0; }
+.value-chain-checklist li { padding: 6px 4px; border-radius: 6px; background: var(--line); color: var(--muted); font-size: 11px; text-align: center; overflow-wrap: anywhere; }
+.value-chain-checklist li.held { background: var(--green-soft); color: var(--green); font-weight: 600; }
+.value-chain-checklist li.held::before { content: "✓ "; }
 .business-strategy { margin-top: 18px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--green-soft); }
 .business-strategy.alert { border-color: #e2c59b; background: var(--amber-soft); }
 .strategy-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -2100,6 +2105,14 @@ function dashboardClient(snapshot, geometry, registrationExamples) {
   // 2026-10-12: Dashboard.tsx ExpansionRoadmapCard와 동일 구조 — 07c expansionDiagnosis가 있으면
   // 지역 단계 트랙 + 실행 순서를, 앞 단계가 남은 지역의 확장 제안은 "다음 단계"로 표시한다.
   const EXPANSION_ROADMAP_STEPS = ["기반 구축", "등록 보완", "권리 보호", "확장"];
+  // 2026-12-01(별첨보고서1·2 반영): Dashboard.tsx와 동일 — 보유 니스류가 원물→가공→서비스→
+  // 유통·확산 중 어디까지 와 있는지 체크리스트로 보여준다(지역 권리화 단계 트랙과는 다른 축).
+  const VALUE_CHAIN_STEPS = [
+    ["raw", "원물"],
+    ["processed", "가공"],
+    ["service", "서비스·체험"],
+    ["distribution", "유통·확산"],
+  ];
   const expansionRoadmapHtml = (diagnosis, itemLabel) => {
     if (!diagnosis || !Array.isArray(diagnosis.actions) || diagnosis.actions.length === 0) return "";
     const order = diagnosis.rightsStageOrder;
@@ -2107,8 +2120,12 @@ function dashboardClient(snapshot, geometry, registrationExamples) {
       ? `<ol class="roadmap-track">${EXPANSION_ROADMAP_STEPS.map((label, index) => `<li${index + 1 === order ? ' class="current"' : index + 1 < order ? ' class="done"' : ""}>${esc(label)}</li>`).join("")}</ol>`
       : "";
     const chip = diagnosis.cluster ? `<span class="cluster-chip">${esc(diagnosis.cluster.label)}</span>` : "";
+    const heldStages = new Set(Array.isArray(diagnosis.currentValueChainStages) ? diagnosis.currentValueChainStages : []);
+    const checklist = heldStages.size > 0
+      ? `<div class="value-chain-caption">보유 상품류 단계</div><ul class="value-chain-checklist">${VALUE_CHAIN_STEPS.map(([key, label]) => `<li${heldStages.has(key) ? ' class="held"' : ""}>${esc(label)}</li>`).join("")}</ul>`
+      : "";
     const items = diagnosis.actions.map((a) => `<li${a.deferred ? ' class="deferred"' : ""}><span class="expansion-dot" aria-hidden="true"></span>${a.deferred ? '<b class="deferred-tag">다음 단계</b>' : ""}${esc(a.text)}</li>`).join("");
-    return `<section class="expansion-card expansion-roadmap"><div class="section-heading"><div><h2>${esc(itemLabel)} 확장 로드맵</h2></div>${chip}</div>${track}<ul class="expansion-list">${items}</ul></section>`;
+    return `<section class="expansion-card expansion-roadmap"><div class="section-heading"><div><h2>${esc(itemLabel)} 확장 로드맵</h2></div>${chip}</div>${track}${checklist}<ul class="expansion-list">${items}</ul></section>`;
   };
   // 이슈 #116(2026-08-26) 사용자 재요청: 상태 아이콘·배지, 근거 수치 스탯 줄, 문장별 도트
   // 마커로 가독성을 높였다 — Dashboard.tsx의 BusinessStrategyCard와 동일 구조.

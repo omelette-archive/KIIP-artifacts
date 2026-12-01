@@ -1,6 +1,6 @@
 {
   "artifact": "07-dashboard/dashboard.html",
-  "headSha": "426d591660d49624a3dc1d1f25229ded945c890e",
+  "headSha": "81a24691e69af3c4eb41b0c5187130123ef3923f",
   "metadata": {
     "snapshotId": "dashboard-5af196ccd21e9414b829",
     "schemaVersion": "dashboard-snapshot-v1",
@@ -15,6 +15,12 @@
     "addressVerificationRate": 0.7423
   },
   "versions": [
+    {
+      "sha": "81a24691e69af3c4eb41b0c5187130123ef3923f",
+      "shortSha": "81a24691e69a",
+      "committedAt": "2026-12-01T16:32:37+09:00",
+      "subject": "feat(ui): 품목 상세에 보유 상품류 단계 체크리스트 노출"
+    },
     {
       "sha": "426d591660d49624a3dc1d1f25229ded945c890e",
       "shortSha": "426d591660d4",
@@ -308,12 +314,6 @@
       "shortSha": "d2f524a96d4a",
       "committedAt": "2026-09-08T16:47:16+09:00",
       "subject": "feat: ⑦ 특화작목 대조를 지역별 화면으로 — 최상위 탭 4개 → 3개 (#136 #119 #117)"
-    },
-    {
-      "sha": "77b51e96b0699a520c27a279c3a12fff83861f9f",
-      "shortSha": "77b51e96b069",
-      "committedAt": "2026-09-08T16:34:46+09:00",
-      "subject": "feat: ⑦ 전략 브리핑을 하위 모드로 흡수 + 특화작목 최우선 후보 노출 (#136 #119 #117)"
     }
   ]
 }
