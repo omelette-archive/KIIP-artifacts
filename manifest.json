@@ -1,6 +1,6 @@
 {
   "artifact": "07-dashboard/dashboard.html",
-  "headSha": "6e1c1288212b6adbce9dee88b8253bf79f4c7419",
+  "headSha": "f9499e4d2c73a8fe15e79bb33b6d901b8c7946c0",
   "metadata": {
     "snapshotId": "dashboard-5af196ccd21e9414b829",
     "schemaVersion": "dashboard-snapshot-v1",
@@ -15,6 +15,12 @@
     "addressVerificationRate": 0.7423
   },
   "versions": [
+    {
+      "sha": "f9499e4d2c73a8fe15e79bb33b6d901b8c7946c0",
+      "shortSha": "f9499e4d2c73",
+      "committedAt": "2026-12-01T18:52:18+09:00",
+      "subject": "feat(expansion): 전국흐름 기회 문구(37%)에도 카테고리별 구체 예시 적용"
+    },
     {
       "sha": "6e1c1288212b6adbce9dee88b8253bf79f4c7419",
       "shortSha": "6e1c1288212b",
@@ -308,12 +314,6 @@
       "shortSha": "5950204134ca",
       "committedAt": "2026-09-08T23:22:46+09:00",
       "subject": "feat: 공백 진단 재정렬 + 확장 경로 진단 보고서 + 주소 매칭 완화 (#187)"
-    },
-    {
-      "sha": "df7309fb0df3532e135b50bd3cfecdd241f90834",
-      "shortSha": "df7309fb0df3",
-      "committedAt": "2026-09-08T18:16:51+09:00",
-      "subject": "fix: 리더보드 기간 토글 흔들림 제거 + 게이지 바 트랙 가시성 (#185)"
     }
   ]
 }
