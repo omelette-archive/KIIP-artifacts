@@ -1,6 +1,6 @@
 {
   "artifact": "07-dashboard/dashboard.html",
-  "headSha": "6c8f9dad4cc3c7419da06c1656b49ab044a3a738",
+  "headSha": "426d591660d49624a3dc1d1f25229ded945c890e",
   "metadata": {
     "snapshotId": "dashboard-5af196ccd21e9414b829",
     "schemaVersion": "dashboard-snapshot-v1",
@@ -15,6 +15,12 @@
     "addressVerificationRate": 0.7423
   },
   "versions": [
+    {
+      "sha": "426d591660d49624a3dc1d1f25229ded945c890e",
+      "shortSha": "426d591660d4",
+      "committedAt": "2026-12-01T16:24:32+09:00",
+      "subject": "feat(expansion): 보유 니스류 기준으로 다음 밸류체인 단계를 구체적으로 제안"
+    },
     {
       "sha": "6c8f9dad4cc3c7419da06c1656b49ab044a3a738",
       "shortSha": "6c8f9dad4cc3",
@@ -308,12 +314,6 @@
       "shortSha": "77b51e96b069",
       "committedAt": "2026-09-08T16:34:46+09:00",
       "subject": "feat: ⑦ 전략 브리핑을 하위 모드로 흡수 + 특화작목 최우선 후보 노출 (#136 #119 #117)"
-    },
-    {
-      "sha": "8683edd895120bddfe96e4cbce8510e21060dee1",
-      "shortSha": "8683edd89512",
-      "committedAt": "2026-09-08T16:32:36+09:00",
-      "subject": "feat: #119 특화작목 비교에 \"육성 작목 vs 출원 활발 품목\" 3갈래 대조 추가"
     }
   ]
 }
