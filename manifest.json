@@ -1,6 +1,6 @@
 {
   "artifact": "07-dashboard/dashboard.html",
-  "headSha": "81a24691e69af3c4eb41b0c5187130123ef3923f",
+  "headSha": "36c48e3bb6b06ad6a2434d0a4dca0ce075a2ec04",
   "metadata": {
     "snapshotId": "dashboard-5af196ccd21e9414b829",
     "schemaVersion": "dashboard-snapshot-v1",
@@ -15,6 +15,12 @@
     "addressVerificationRate": 0.7423
   },
   "versions": [
+    {
+      "sha": "36c48e3bb6b06ad6a2434d0a4dca0ce075a2ec04",
+      "shortSha": "36c48e3bb6b0",
+      "committedAt": "2026-12-01T16:47:54+09:00",
+      "subject": "fix(expansion): niceClass 다류 매칭행은 '보유 단계'로 과대주장하지 않음"
+    },
     {
       "sha": "81a24691e69af3c4eb41b0c5187130123ef3923f",
       "shortSha": "81a24691e69a",
@@ -308,12 +314,6 @@
       "shortSha": "284e5a56705b",
       "committedAt": "2026-09-08T16:54:33+09:00",
       "subject": "feat+ui: #119 단계별 지역 도넛 · 비즈니스 전략 탭 흐름 미반영 대응 · 부연 캡션 정리 (#180)"
-    },
-    {
-      "sha": "d2f524a96d4a04ddf907b77800e991acf0e2572b",
-      "shortSha": "d2f524a96d4a",
-      "committedAt": "2026-09-08T16:47:16+09:00",
-      "subject": "feat: ⑦ 특화작목 대조를 지역별 화면으로 — 최상위 탭 4개 → 3개 (#136 #119 #117)"
     }
   ]
 }
