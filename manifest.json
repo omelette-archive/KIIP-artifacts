@@ -1,6 +1,6 @@
 {
   "artifact": "07-dashboard/dashboard.html",
-  "headSha": "36c48e3bb6b06ad6a2434d0a4dca0ce075a2ec04",
+  "headSha": "27eb86d42bcbe40ff875cc33d760e75bbca2ef6a",
   "metadata": {
     "snapshotId": "dashboard-5af196ccd21e9414b829",
     "schemaVersion": "dashboard-snapshot-v1",
@@ -15,6 +15,12 @@
     "addressVerificationRate": 0.7423
   },
   "versions": [
+    {
+      "sha": "27eb86d42bcbe40ff875cc33d760e75bbca2ef6a",
+      "shortSha": "27eb86d42bcb",
+      "committedAt": "2026-12-01T17:41:40+09:00",
+      "subject": "feat(expansion): 카테고리별 구체적인 가공·서비스 아이디어 제안"
+    },
     {
       "sha": "36c48e3bb6b06ad6a2434d0a4dca0ce075a2ec04",
       "shortSha": "36c48e3bb6b0",
@@ -308,12 +314,6 @@
       "shortSha": "b4cf26f841f9",
       "committedAt": "2026-09-08T18:03:07+09:00",
       "subject": "fix: #181 머지 회귀 복구 + 급증 카드 게이지 바 제거 (#183)"
-    },
-    {
-      "sha": "284e5a56705b59b4f778720955bbe63cb010ab0d",
-      "shortSha": "284e5a56705b",
-      "committedAt": "2026-09-08T16:54:33+09:00",
-      "subject": "feat+ui: #119 단계별 지역 도넛 · 비즈니스 전략 탭 흐름 미반영 대응 · 부연 캡션 정리 (#180)"
     }
   ]
 }
