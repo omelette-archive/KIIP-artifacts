@@ -1,6 +1,6 @@
 {
   "artifact": "07-dashboard/dashboard.html",
-  "headSha": "c7e8bbaf3ca11ee38a28c1a621c8d50d1db0712b",
+  "headSha": "4a913efceb7044d86bf28f092bc95b7211854089",
   "metadata": {
     "snapshotId": "dashboard-5ee882b2bb72e2feca17",
     "schemaVersion": "dashboard-snapshot-v1",
@@ -15,6 +15,12 @@
     "addressVerificationRate": 0.7423
   },
   "versions": [
+    {
+      "sha": "4a913efceb7044d86bf28f092bc95b7211854089",
+      "shortSha": "4a913efceb70",
+      "committedAt": "2026-12-04T17:45:32+09:00",
+      "subject": "fix(07): 품목 목록에서 공백 0곳일 땐 '공백 0개 지역' 대신 출원 건수 표시"
+    },
     {
       "sha": "c7e8bbaf3ca11ee38a28c1a621c8d50d1db0712b",
       "shortSha": "c7e8bbaf3ca1",
@@ -308,12 +314,6 @@
       "shortSha": "eaeeb59265ab",
       "committedAt": "2026-09-09T08:22:05+09:00",
       "subject": "fix: 급증 품목 카드가 출원/등록 토글을 따르지 않던 문제 (#118) (#190)"
-    },
-    {
-      "sha": "d5a2cd897e7ad0ed8bbb3097c555edb9bb09c821",
-      "shortSha": "d5a2cd897e7a",
-      "committedAt": "2026-09-09T00:41:23+09:00",
-      "subject": "fix: 엔터 검색 + 미분류 유형 제안 + 품목 아닌 이름 제외 (#189)"
     }
   ]
 }

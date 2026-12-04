@@ -2971,7 +2971,7 @@ function dashboardClient(snapshot, geometry, registrationExamples) {
     const spark = sparklinePoints(row.matchedItems);
     const sparkHtml = spark ? `<svg class="item-list-spark" viewBox="0 0 ${SPARKLINE_WIDTH} ${SPARKLINE_HEIGHT}" aria-hidden="true"><polyline points="${spark}"></polyline></svg>` : "";
     const title = `${row.category ? `${esc(row.category.label)} · ` : ""}${row.regions.length}개 지역`;
-    return `<li><button type="button" data-select-item="${esc(row.name)}" class="${selected && selected.name === row.name ? "active" : ""}" title="${title}"><span class="item-list-name">${esc(row.name)}</span>${sparkHtml}<b>${decidedRegions ? ((state.itemSort === "gap" || state.itemGapOnly || !row.trademarks) ? `<span class="item-list-gap">공백 ${number(itemGapRegions(row))}개 지역</span>` : `${number(row.trademarks)}건`) : "집계 대기"}</b></button></li>`;
+    return `<li><button type="button" data-select-item="${esc(row.name)}" class="${selected && selected.name === row.name ? "active" : ""}" title="${title}"><span class="item-list-name">${esc(row.name)}</span>${sparkHtml}<b>${decidedRegions ? ((itemGapRegions(row) > 0 && (state.itemSort === "gap" || state.itemGapOnly || !row.trademarks)) ? `<span class="item-list-gap">공백 ${number(itemGapRegions(row))}개 지역</span>` : `${number(row.trademarks)}건`) : "집계 대기"}</b></button></li>`;
   }).join("") || '<li class="empty">검색 결과가 없습니다.</li>';
     const categoryLabel = state.categoryFilter ? (availableCategories().find((category) => category.code === state.categoryFilter)?.label || "품목") : "전체 품목";
     // 이슈 #119: 품목별 조회를 지역별 조회와 같은 순서로 — 서브토글 → 유형 칩 → 검색창 → 설명 → 탐색.
