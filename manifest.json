@@ -1,6 +1,6 @@
 {
   "artifact": "07-dashboard/dashboard.html",
-  "headSha": "f0bcd2727e677d0852d37c414054441e13c5b688",
+  "headSha": "c7e8bbaf3ca11ee38a28c1a621c8d50d1db0712b",
   "metadata": {
     "snapshotId": "dashboard-5ee882b2bb72e2feca17",
     "schemaVersion": "dashboard-snapshot-v1",
@@ -15,6 +15,12 @@
     "addressVerificationRate": 0.7423
   },
   "versions": [
+    {
+      "sha": "c7e8bbaf3ca11ee38a28c1a621c8d50d1db0712b",
+      "shortSha": "c7e8bbaf3ca1",
+      "committedAt": "2026-12-04T17:35:20+09:00",
+      "subject": "fix(expansion): heldClassCounts 중간 단계 공백(가공 생략) 과대주장 잔여 수정"
+    },
     {
       "sha": "f0bcd2727e677d0852d37c414054441e13c5b688",
       "shortSha": "f0bcd2727e67",
@@ -308,12 +314,6 @@
       "shortSha": "d5a2cd897e7a",
       "committedAt": "2026-09-09T00:41:23+09:00",
       "subject": "fix: 엔터 검색 + 미분류 유형 제안 + 품목 아닌 이름 제외 (#189)"
-    },
-    {
-      "sha": "a8c8d0dd8e14baf276a19c7da1b40fcee1ccabe2",
-      "shortSha": "a8c8d0dd8e14",
-      "committedAt": "2026-09-08T23:58:47+09:00",
-      "subject": "fix: 지역 귀속 집계 정정 + 폰트 규격 통일 + 유형 조회 게이트 제거 (#188)"
     }
   ]
 }
