@@ -1,10 +1,10 @@
 {
   "artifact": "07-dashboard/dashboard.html",
-  "headSha": "f9499e4d2c73a8fe15e79bb33b6d901b8c7946c0",
+  "headSha": "f0bcd2727e677d0852d37c414054441e13c5b688",
   "metadata": {
-    "snapshotId": "dashboard-5af196ccd21e9414b829",
+    "snapshotId": "dashboard-5ee882b2bb72e2feca17",
     "schemaVersion": "dashboard-snapshot-v1",
-    "generatedAt": "2026-11-03T06:16:09.545Z",
+    "generatedAt": "2026-12-04T00:18:38.341Z",
     "sourceMaxFetchedAt": "2026-10-22T02:16:51.193Z",
     "stage": "production",
     "inputScope": "full",
@@ -15,6 +15,12 @@
     "addressVerificationRate": 0.7423
   },
   "versions": [
+    {
+      "sha": "f0bcd2727e677d0852d37c414054441e13c5b688",
+      "shortSha": "f0bcd2727e67",
+      "committedAt": "2026-12-04T09:25:10+09:00",
+      "subject": "promote: 04~07 전체 재생성 — heldClassCounts/localGovClassCounts 실데이터 반영"
+    },
     {
       "sha": "f9499e4d2c73a8fe15e79bb33b6d901b8c7946c0",
       "shortSha": "f9499e4d2c73",
@@ -308,12 +314,6 @@
       "shortSha": "a8c8d0dd8e14",
       "committedAt": "2026-09-08T23:58:47+09:00",
       "subject": "fix: 지역 귀속 집계 정정 + 폰트 규격 통일 + 유형 조회 게이트 제거 (#188)"
-    },
-    {
-      "sha": "5950204134ca7257584438e83866a678d4b82a0e",
-      "shortSha": "5950204134ca",
-      "committedAt": "2026-09-08T23:22:46+09:00",
-      "subject": "feat: 공백 진단 재정렬 + 확장 경로 진단 보고서 + 주소 매칭 완화 (#187)"
     }
   ]
 }
