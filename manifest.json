@@ -1,10 +1,10 @@
 {
   "artifact": "07-dashboard/dashboard.html",
-  "headSha": "4a913efceb7044d86bf28f092bc95b7211854089",
+  "headSha": "2cebdf6103e197750b33e4aa037c0a5ceaa7d11c",
   "metadata": {
-    "snapshotId": "dashboard-5ee882b2bb72e2feca17",
+    "snapshotId": "dashboard-2a4037f2ad3dd97b289f",
     "schemaVersion": "dashboard-snapshot-v1",
-    "generatedAt": "2026-12-04T00:18:38.341Z",
+    "generatedAt": "2026-12-07T06:21:12.821Z",
     "sourceMaxFetchedAt": "2026-10-22T02:16:51.193Z",
     "stage": "production",
     "inputScope": "full",
@@ -15,6 +15,12 @@
     "addressVerificationRate": 0.7423
   },
   "versions": [
+    {
+      "sha": "2cebdf6103e197750b33e4aa037c0a5ceaa7d11c",
+      "shortSha": "2cebdf6103e1",
+      "committedAt": "2026-12-07T15:25:06+09:00",
+      "subject": "feat(expansion): 단체·증명표장 판단(collectiveMarkSummary) 확장 진단에 연결 + 04~07 재생성"
+    },
     {
       "sha": "4a913efceb7044d86bf28f092bc95b7211854089",
       "shortSha": "4a913efceb70",
@@ -308,12 +314,6 @@
       "shortSha": "9998aba380e2",
       "committedAt": "2026-09-09T09:11:16+09:00",
       "subject": "fix: 지역별 화면 전국 뷰의 두 카드를 한 행으로 (#191)"
-    },
-    {
-      "sha": "eaeeb59265abbd72e981fb4023e0598bde0028ee",
-      "shortSha": "eaeeb59265ab",
-      "committedAt": "2026-09-09T08:22:05+09:00",
-      "subject": "fix: 급증 품목 카드가 출원/등록 토글을 따르지 않던 문제 (#118) (#190)"
     }
   ]
 }
