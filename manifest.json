@@ -1,6 +1,6 @@
 {
   "artifact": "07-dashboard/dashboard.html",
-  "headSha": "8e98f909af8c07c31d7eaeab7488be6ecf95f4d0",
+  "headSha": "e3e76a2fc6c6afd50f8294b3d109d171a914d6b7",
   "metadata": {
     "snapshotId": "dashboard-f476995c35ba76853160",
     "schemaVersion": "dashboard-snapshot-v1",
@@ -15,6 +15,12 @@
     "addressVerificationRate": 0.7423
   },
   "versions": [
+    {
+      "sha": "e3e76a2fc6c6afd50f8294b3d109d171a914d6b7",
+      "shortSha": "e3e76a2fc6c6",
+      "committedAt": "2026-12-08T13:14:05+09:00",
+      "subject": "feat(07): 메인 대표 특산품 랭킹 TOP15·CSV 100행·지난달 대비 순위 변동"
+    },
     {
       "sha": "8e98f909af8c07c31d7eaeab7488be6ecf95f4d0",
       "shortSha": "8e98f909af8c",
@@ -308,12 +314,6 @@
       "shortSha": "1d2546ae753a",
       "committedAt": "2026-09-09T14:16:48+09:00",
       "subject": "fix: 등록률 상위·하위를 지역 확인 확정 건수 기준으로 — 전국 검색 노이즈 제거"
-    },
-    {
-      "sha": "ce8c6dc9f84b80d698257319e0408a0405a36e18",
-      "shortSha": "ce8c6dc9f84b",
-      "committedAt": "2026-09-09T10:09:46+09:00",
-      "subject": "chore(pipeline): 공동출원인 완화 기준 재집계 스냅샷 게시"
     }
   ]
 }
