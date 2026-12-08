@@ -1,6 +1,6 @@
 {
   "artifact": "07-dashboard/dashboard.html",
-  "headSha": "e3e76a2fc6c6afd50f8294b3d109d171a914d6b7",
+  "headSha": "366503f98ca808a50bc0ccc3a8553ffe05987763",
   "metadata": {
     "snapshotId": "dashboard-f476995c35ba76853160",
     "schemaVersion": "dashboard-snapshot-v1",
@@ -15,6 +15,12 @@
     "addressVerificationRate": 0.7423
   },
   "versions": [
+    {
+      "sha": "366503f98ca808a50bc0ccc3a8553ffe05987763",
+      "shortSha": "366503f98ca8",
+      "committedAt": "2026-12-08T13:26:20+09:00",
+      "subject": "fix(07): 동향 품목 순위 CSV가 화면용 TOP5만 내려가던 것을 100행까지 확장"
+    },
     {
       "sha": "e3e76a2fc6c6afd50f8294b3d109d171a914d6b7",
       "shortSha": "e3e76a2fc6c6",
@@ -308,12 +314,6 @@
       "shortSha": "11165e703ad3",
       "committedAt": "2026-09-09T14:29:38+09:00",
       "subject": "chore(pipeline): 전체 재실행 스냅샷 게시 — 등록원부 3,000건 신규 수집"
-    },
-    {
-      "sha": "1d2546ae753abf389c54e94e77299ecdceafa501",
-      "shortSha": "1d2546ae753a",
-      "committedAt": "2026-09-09T14:16:48+09:00",
-      "subject": "fix: 등록률 상위·하위를 지역 확인 확정 건수 기준으로 — 전국 검색 노이즈 제거"
     }
   ]
 }

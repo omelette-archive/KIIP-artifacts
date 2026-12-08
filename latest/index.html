@@ -1572,6 +1572,7 @@ function dashboardClient(snapshot, geometry, registrationExamples) {
   // 전체 대상이라 지역 귀속 확인 건수와 다른 모집단이다(#50).
   const LEADER_WINDOWS = [[1, "최근 1개월"], [3, "최근 3개월"], [6, "최근 6개월"], [12, "최근 1년"]];
   const LEADER_LIMIT = 5;
+  const LEADER_CSV_LIMIT = 100;
   const leaderMinBase = (months) => Math.max(6, months * 2);
   const ymKey = (year, monthIndex0) => `${year}-${String(monthIndex0 + 1).padStart(2, "0")}`;
   const leaderEndMonth = (generatedAt) => { const d = new Date(generatedAt); const prev = new Date(d.getFullYear(), d.getMonth() - 1, 1); return { year: prev.getFullYear(), monthIndex0: prev.getMonth() }; };
@@ -2470,7 +2471,9 @@ function dashboardClient(snapshot, geometry, registrationExamples) {
     }
     const itemList = [...items.values()];
     const metricValue = (row) => state.leaderMetric === "application" ? row.app : row.reg;
-    const topItems = itemList.filter((row) => metricValue(row) > 0).sort((a, b) => metricValue(b) - metricValue(a) || a.name.localeCompare(b.name, "ko-KR")).slice(0, LEADER_LIMIT);
+    const itemsRanked = itemList.filter((row) => metricValue(row) > 0).sort((a, b) => metricValue(b) - metricValue(a) || a.name.localeCompare(b.name, "ko-KR"));
+    const topItems = itemsRanked.slice(0, LEADER_LIMIT);
+    const itemsRankedForCsv = itemsRanked.slice(0, LEADER_CSV_LIMIT);
     const topCategories = [...cats.values()].filter((row) => metricValue(row) > 0).sort((a, b) => metricValue(b) - metricValue(a) || a.label.localeCompare(b.label, "ko-KR"));
     const categoryTotal = topCategories.reduce((sum, row) => sum + metricValue(row), 0);
     // 2026-09-09(사용자): "우측에 출원/등록 토글 누를 때 맨 처음 표는 출원 급증 품목 →
@@ -2511,7 +2514,7 @@ function dashboardClient(snapshot, geometry, registrationExamples) {
     const lifetimeRows = [...lifetime.values()].filter((row) => row.lifeApp >= 20 && row.lifeReg <= row.lifeApp).map((row) => ({ ...row, rate: row.lifeApp ? row.lifeReg / row.lifeApp : 0 }));
     const conversionHigh = [...lifetimeRows].sort((a, b) => b.rate - a.rate || b.lifeApp - a.lifeApp).slice(0, LEADER_LIMIT);
     const conversionLow = [...lifetimeRows].sort((a, b) => a.rate - b.rate || b.lifeApp - a.lifeApp).slice(0, LEADER_LIMIT);
-    return { windowKeys, priorKeys, minBase, topItems, topCategories, categoryTotal, surging, surgingApplications, conversionHigh, conversionLow, itemCount: itemList.length };
+    return { windowKeys, priorKeys, minBase, topItems, itemsRankedForCsv, topCategories, categoryTotal, surging, surgingApplications, conversionHigh, conversionLow, itemCount: itemList.length };
   }
   // 이슈 #118: 별도 탭 대신 요약 "최근 동향" 묶음 안에 compact로.
   function leaderboardHtml() {
@@ -2519,7 +2522,7 @@ function dashboardClient(snapshot, geometry, registrationExamples) {
     if (lb.itemCount === 0) return "";
     const metricWord = state.leaderMetric === "application" ? "출원" : "등록";
     const winStamp = `${lb.windowKeys[0]}_${lb.windowKeys[lb.windowKeys.length - 1]}`;
-    currentCsvExporters.leaderItems = () => downloadCsv(`동향_품목${metricWord}_${winStamp}`, ["순위", "품목", "유형", metricWord], lb.topItems.map((row, index) => [index + 1, row.name, row.category?.label ?? "", state.leaderMetric === "application" ? row.app : row.reg]));
+    currentCsvExporters.leaderItems = () => downloadCsv(`동향_품목${metricWord}_${winStamp}`, ["순위", "품목", "유형", metricWord], lb.itemsRankedForCsv.map((row, index) => [index + 1, row.name, row.category?.label ?? "", state.leaderMetric === "application" ? row.app : row.reg]));
     currentCsvExporters.leaderCategories = () => downloadCsv(`동향_유형${metricWord}_${winStamp}`, ["순위", "유형", metricWord, "비중"], lb.topCategories.map((row, index) => { const value = state.leaderMetric === "application" ? row.app : row.reg; return [index + 1, row.label, value, lb.categoryTotal ? `${Math.round(value / lb.categoryTotal * 100)}%` : ""]; }));
     const controls = `<div class="leader-controls">
       <div class="leader-window" role="group" aria-label="기간 선택">${LEADER_WINDOWS.map(([months, label]) => `<button type="button" data-leader-window="${months}" class="${state.leaderMonths === months ? "active" : ""}">${label}</button>`).join("")}</div>
