@@ -2349,10 +2349,16 @@ function dashboardClient(snapshot, geometry, registrationExamples) {
         : rankingCandidatesAll;
     const applicationRankingRows = [...rankingCandidates].filter(({ item }) => item.metrics.uniqueTrademarkCount.availability === "available").sort((a, b) => (b.item.metrics.uniqueTrademarkCount.value || 0) - (a.item.metrics.uniqueTrademarkCount.value || 0));
     const registrationRankingRows = [...rankingCandidates].filter(({ item }) => item.metrics.registeredTrademarkCount.availability === "available").sort((a, b) => (b.item.metrics.registeredTrademarkCount.value || 0) - (a.item.metrics.registeredTrademarkCount.value || 0));
-    const applicationBaseRanks = rankChangesFor(rankingCandidates, 0);
-    const registrationBaseRanks = rankChangesFor(rankingCandidates, 1);
-    const rankingCsvHeader = (metricLabel) => ["순위", ...(rankingBaseline ? [`순위 변동(${rankingBaselineLabel})`] : []), "지역", "대표 특산품", metricLabel];
-    const rankingCsvRow = (row, index, baseRanks, value) => [index + 1, ...(rankingBaseline ? [rankChangeCsv(rankChange(baseRanks, row, index))] : []), displayRegionName(row.region.region), row.label, value ?? 0];
+    // 순위가 실제로 움직였을 때만(특산품 데이터 갱신 후) 변동 표시·"M/D 대비" 문구·CSV 변동 열을 낸다.
+    const hasRankMovement = (rows, baseRanks) => !!baseRanks && rows.some((row, index) => rankChange(baseRanks, row, index) !== 0);
+    const applicationBaseRanksRaw = rankChangesFor(rankingCandidates, 0);
+    const registrationBaseRanksRaw = rankChangesFor(rankingCandidates, 1);
+    const rankingMoved = hasRankMovement(applicationRankingRows, applicationBaseRanksRaw) || hasRankMovement(registrationRankingRows, registrationBaseRanksRaw);
+    const applicationBaseRanks = rankingMoved ? applicationBaseRanksRaw : null;
+    const registrationBaseRanks = rankingMoved ? registrationBaseRanksRaw : null;
+    const rankingChangeLabel = rankingMoved ? rankingBaselineLabel : "";
+    const rankingCsvHeader = (metricLabel) => ["순위", ...(rankingMoved ? [`순위 변동(${rankingBaselineLabel})`] : []), "지역", "대표 특산품", metricLabel];
+    const rankingCsvRow = (row, index, baseRanks, value) => [index + 1, ...(rankingMoved ? [rankChangeCsv(rankChange(baseRanks, row, index))] : []), displayRegionName(row.region.region), row.label, value ?? 0];
     currentCsvExporters.summaryApplicationRanking = () => downloadCsv(`지역대표특산품출원랭킹_${csvDateStamp(dashboardUpdatedAt)}`, rankingCsvHeader("출원 확인"), applicationRankingRows.slice(0, RANKING_CSV_LIMIT).map((row, index) => rankingCsvRow(row, index, applicationBaseRanks, row.item.metrics.uniqueTrademarkCount.value)));
     currentCsvExporters.summaryRegistrationRanking = () => downloadCsv(`지역대표특산품등록랭킹_${csvDateStamp(dashboardUpdatedAt)}`, rankingCsvHeader("등록 완료"), registrationRankingRows.slice(0, RANKING_CSV_LIMIT).map((row, index) => rankingCsvRow(row, index, registrationBaseRanks, row.item.metrics.registeredTrademarkCount.value)));
     const shapePaths = municipal ? municipal.items.map((shape) => { const region = findMunicipalityRegion(state.province, shape.name); const value = regionValue(region); return `<path d="${shape.d}" class="map-shape ${state.municipality === shape.name ? "selected" : ""}" style="fill:${fill(value, municipalBreaks)}" tabindex="0" role="button" data-municipality="${esc(shape.name)}" aria-label="${esc(displayRegionName(shape.name))} ${mapValueLabel(value)}"><title>${esc(displayRegionName(shape.name))} · ${mapValueLabel(value)}</title></path>`; }).join("") : geometry.provinces.map((shape) => { const value = provinceValue(shape.name); return `<path d="${shape.d}" class="map-shape" style="fill:${fill(value, nationalBreaks)}" tabindex="0" role="button" data-province="${esc(shape.name)}" aria-label="${esc(displayRegionName(shape.name))} ${mapValueLabel(value)}"><title>${esc(displayRegionName(shape.name))} · ${mapValueLabel(value)}</title></path>`; }).join("");
@@ -2415,7 +2421,7 @@ function dashboardClient(snapshot, geometry, registrationExamples) {
     <div class="ranking-columns" aria-label="지역 주소 일치 출원·등록 랭킹">
      <div class="ranking-stack">
       <div class="ranking">
-        <div class="section-heading"><div><h2>${esc(displayRegionName(state.municipality || state.province || "전국"))} 대표 특산품 랭킹</h2></div><span>TOP ${RANKING_LIMIT}${rankingBaselineLabel ? ` · ${rankingBaselineLabel}` : ""}</span></div>
+        <div class="section-heading"><div><h2>${esc(displayRegionName(state.municipality || state.province || "전국"))} 대표 특산품 랭킹</h2></div><span>TOP ${RANKING_LIMIT}${rankingChangeLabel ? ` · ${rankingChangeLabel}` : ""}</span></div>
         <div class="ranking-metric-toggle" role="tablist" aria-label="출원·등록 전환">
           <button type="button" role="tab" aria-selected="${state.summaryRankingMetric !== "registration"}" data-summary-ranking-metric="application" class="${state.summaryRankingMetric !== "registration" ? "active" : ""}">출원</button>
           <button type="button" role="tab" aria-selected="${state.summaryRankingMetric === "registration"}" data-summary-ranking-metric="registration" class="${state.summaryRankingMetric === "registration" ? "active" : ""}">등록</button>

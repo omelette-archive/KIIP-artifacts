@@ -1,6 +1,6 @@
 {
   "artifact": "07-dashboard/dashboard.html",
-  "headSha": "366503f98ca808a50bc0ccc3a8553ffe05987763",
+  "headSha": "861eb67a5bb817f5fe16b3a611cf4edaef05f4af",
   "metadata": {
     "snapshotId": "dashboard-f476995c35ba76853160",
     "schemaVersion": "dashboard-snapshot-v1",
@@ -15,6 +15,12 @@
     "addressVerificationRate": 0.7423
   },
   "versions": [
+    {
+      "sha": "861eb67a5bb817f5fe16b3a611cf4edaef05f4af",
+      "shortSha": "861eb67a5bb8",
+      "committedAt": "2026-12-08T14:43:16+09:00",
+      "subject": "fix(07): 랭킹 순위 변동·'M/D 대비' 문구는 실제 순위 변동이 있을 때만 표시"
+    },
     {
       "sha": "366503f98ca808a50bc0ccc3a8553ffe05987763",
       "shortSha": "366503f98ca8",
@@ -308,12 +314,6 @@
       "shortSha": "a53cc06efe30",
       "committedAt": "2026-09-09T15:24:11+09:00",
       "subject": "chore(pipeline): 등록원부 백로그 배치 반영 — 신규 6,900건 스냅샷 게시"
-    },
-    {
-      "sha": "11165e703ad3e3e1b477d528f5ab2e6ff9216e46",
-      "shortSha": "11165e703ad3",
-      "committedAt": "2026-09-09T14:29:38+09:00",
-      "subject": "chore(pipeline): 전체 재실행 스냅샷 게시 — 등록원부 3,000건 신규 수집"
     }
   ]
 }
