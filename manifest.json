@@ -1,10 +1,10 @@
 {
   "artifact": "07-dashboard/dashboard.html",
-  "headSha": "2cebdf6103e197750b33e4aa037c0a5ceaa7d11c",
+  "headSha": "8e98f909af8c07c31d7eaeab7488be6ecf95f4d0",
   "metadata": {
-    "snapshotId": "dashboard-2a4037f2ad3dd97b289f",
+    "snapshotId": "dashboard-f476995c35ba76853160",
     "schemaVersion": "dashboard-snapshot-v1",
-    "generatedAt": "2026-12-07T06:21:12.821Z",
+    "generatedAt": "2026-12-08T00:40:09.434Z",
     "sourceMaxFetchedAt": "2026-10-22T02:16:51.193Z",
     "stage": "production",
     "inputScope": "full",
@@ -15,6 +15,12 @@
     "addressVerificationRate": 0.7423
   },
   "versions": [
+    {
+      "sha": "8e98f909af8c07c31d7eaeab7488be6ecf95f4d0",
+      "shortSha": "8e98f909af8c",
+      "committedAt": "2026-12-08T09:47:23+09:00",
+      "subject": "fix(regen): regenerateAnalysisFromMatch.js에 regionalCoverageThreshold 0.6 기본 전달"
+    },
     {
       "sha": "2cebdf6103e197750b33e4aa037c0a5ceaa7d11c",
       "shortSha": "2cebdf6103e1",
@@ -308,12 +314,6 @@
       "shortSha": "ce8c6dc9f84b",
       "committedAt": "2026-09-09T10:09:46+09:00",
       "subject": "chore(pipeline): 공동출원인 완화 기준 재집계 스냅샷 게시"
-    },
-    {
-      "sha": "9998aba380e2f233f477426c3cc3199ba6f6ec2a",
-      "shortSha": "9998aba380e2",
-      "committedAt": "2026-09-09T09:11:16+09:00",
-      "subject": "fix: 지역별 화면 전국 뷰의 두 카드를 한 행으로 (#191)"
     }
   ]
 }
